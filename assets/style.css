@@ -269,8 +269,8 @@ footer .ribbon a{white-space:nowrap}
    Below 620px the affiliation word drops to the shield alone and the type tightens. */
 @media (max-width:620px){
   footer{padding:11px 0;font-size:11.5px}
-  footer .container{justify-content:flex-start;gap:6px 12px}
-  footer .ribbon{justify-content:flex-start;gap:3px 12px}
+  footer .container{justify-content:flex-start;gap:6px 10px;flex-wrap:nowrap;align-items:center}
+  footer .ribbon{justify-content:flex-start;gap:3px 11px;flex:1 1 auto;min-width:0}
   footer .affil span{display:none}
   footer .affil img{width:18px;height:18px}
 }
