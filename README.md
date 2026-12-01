@@ -38,7 +38,7 @@ DNS at GitHub. Nothing in these files has to change.
 |---|---|
 | `index.html` | About — name, portrait, two sentences |
 | `research.html` | Avalos, ETH Research Rotations, Jonikas, Toettcher/iGEM, MITES Semester |
-| `startups.html` | PomBio and BioCAD, each with a screen of the live site |
+| `startups.html` | POMBIO and BioCAD, each with a screen of the live site |
 | `presentations.html` | Five presentations, each with its own posters under it; the iGEM pitch recording |
 | `service.html` | Volunteer Firefighter, The Daily Princetonian, Teaching and Mentoring |
 | `cv.html` | Full CV, PDF linked |
