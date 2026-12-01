@@ -1,54 +1,49 @@
 /* kenzosalazar.github.io
    ----------------------------------------------------------------------------
-   The skin is taken from al-folio (github.com/alshedivat/al-folio, MIT licence),
-   read off its live demo at alshedivat.github.io/al-folio on 1 Dec 2026 — not
-   from taste. Every value below marked "al-folio" is the computed value that
-   demo actually renders; they were read with getComputedStyle and from the
-   theme's own compiled assets/css/main.css.
+   LAYOUT, TYPE SCALE AND STRUCTURE: al-folio (github.com/alshedivat/al-folio,
+   MIT licence), read off its live demo at alshedivat.github.io/al-folio on
+   1 Dec 2026 with getComputedStyle and from its compiled assets/css/main.css.
+     Roboto · body 16px/24px weight 300 · h1 40px · h2 32px · container 930px
+     navbar 57px with one 1px divider · card radius 4px with
+     box-shadow 0 2px 5px rgba(0,0,0,.16), 0 2px 10px rgba(0,0,0,.12)
+     badge in the theme colour · inverted footer bar
 
-     ground          #ffffff            --global-bg-color
-     text            #000000            --global-text-color
-     muted           #828282            --global-text-color-light
-     divider         rgba(0,0,0,.1)     --global-divider-color
-     card            #ffffff + shadow   .card / .z-depth-1
-     footer          #1c1c1d / #e8e8e8  --global-footer-*
-     dark ground     #1c1c1d            html[data-theme=dark]
-     dark text       #e8e8e8
-     dark divider    #424246
-     dark card       #212529
-     face            Roboto, sans-serif, body weight 300, 16px / 24px
-     h1 40px w300 · h2 32px w300 · .card-title 32px w400 · nav 16px w400
-     container       930px, 15px gutter
-     navbar          57px, opacity .95, 1px divider underneath
-     card shadow     0 2px 5px rgba(0,0,0,.16), 0 2px 10px rgba(0,0,0,.12)
-     badge           theme ground, #fff, 12px, radius 4px
+   COLOUR: biocad.me, on Kenzo's instruction (1 Dec, ask 97). Its palette is
+   published as custom properties on :root and was read there, not sampled:
+     --background #f7f7f5   --foreground #141413   --card #fff
+     --border #e4e4de       --input #d8d8d3        --muted #f2f2ee
+     --muted-foreground #67675f                    --destructive #b4441f
+     --primary #2b5f74      --primary-foreground #fff
+   Contrast on #f7f7f5: --primary 6.5:1, --muted-foreground 5.3:1 — both clear
+   WCAG AA, so BioCAD's values are used as they are.
 
-   TWO values are deliberately not al-folio's, both stated so they are not
-   mistaken for the template:
-     1. --theme. al-folio ships this as a per-site variable; the demo's is
-        #b509ac. This site uses a plain link blue (#0b5fa5 light, #5fb0e8 dark)
-        — "ordinary link colour", and not the rust the previous skin was
-        rejected for.
-     2. --muted. al-folio's #828282 is 3.8:1 on white and 4.4:1 on #1c1c1d,
-        both under WCAG AA for body text. Darkened to #6b6b6b / lightened to
-        #a0a0a0, which clear it.
+   DARK: biocad.me ships NO dark theme (its only `dark` rules belong to a toast
+   library). The dark set below is DERIVED from BioCAD's own two neutrals —
+   ground = its --foreground #141413, text = its --background #f7f7f5 — with
+   --primary lightened to #7fb3c7 (8.1:1 on that ground; #2b5f74 is 2.1:1 and
+   unreadable there). The derived values are marked. Nothing here is sampled
+   from a screenshot.
+
+   TITLES: bold, on Kenzo's instruction (1 Dec, ask 98). al-folio renders
+   headings at weight 300; BioCAD's own are 500. These are 700.
    ------------------------------------------------------------------------- */
 
 :root{
   color-scheme: light;
-  --bg:#ffffff;
-  --text:#000000;
-  --muted:#6b6b6b;
-  --theme:#0b5fa5;
-  --theme-contrast:#ffffff;
-  --divider:rgba(0,0,0,.1);
-  --card-bg:#ffffff;
-  --code-bg:rgba(11,95,165,.05);
-  --footer-bg:#1c1c1d;
-  --footer-text:#e8e8e8;
+  --bg:#f7f7f5;              /* biocad --background */
+  --surface:#ffffff;         /* biocad --card */
+  --text:#141413;            /* biocad --foreground */
+  --muted:#67675f;           /* biocad --muted-foreground */
+  --theme:#2b5f74;           /* biocad --primary */
+  --theme-contrast:#ffffff;  /* biocad --primary-foreground */
+  --divider:#e4e4de;         /* biocad --border */
+  --card-bg:#ffffff;         /* biocad --card */
+  --code-bg:#f2f2ee;         /* biocad --muted */
+  --footer-bg:#141413;       /* biocad --foreground, inverted as al-folio does */
+  --footer-text:#f7f7f5;     /* biocad --background */
   --footer-link:#ffffff;
-  --shadow:0 2px 5px rgba(0,0,0,.16), 0 2px 10px rgba(0,0,0,.12);
-  --shadow-hi:0 5px 11px rgba(0,0,0,.18), 0 4px 15px rgba(0,0,0,.15);
+  --shadow:0 2px 5px rgba(20,20,19,.12), 0 2px 10px rgba(20,20,19,.08);
+  --shadow-hi:0 5px 11px rgba(20,20,19,.16), 0 4px 15px rgba(20,20,19,.10);
   /* group marks are drawn in black on transparent; on a dark ground they need their own */
   --mark-chip:transparent;
   --mark-pad:0px;
@@ -56,17 +51,18 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     color-scheme: dark;
-    --bg:#1c1c1d;
-    --text:#e8e8e8;
-    --muted:#a0a0a0;
-    --theme:#5fb0e8;
-    --theme-contrast:#10243a;
-    --divider:#424246;
-    --card-bg:#212529;
-    --code-bg:#2c3237;
-    --footer-bg:#e8e8e8;
-    --footer-text:#1c1c1d;
-    --footer-link:#000000;
+    --bg:#141413;            /* biocad --foreground, used as the ground */
+    --surface:#1f1f1d;       /* DERIVED */
+    --text:#f7f7f5;          /* biocad --background, used as the text */
+    --muted:#9a9a90;         /* DERIVED from biocad --muted-foreground, 6.5:1 here */
+    --theme:#7fb3c7;         /* DERIVED from biocad --primary, 8.1:1 here */
+    --theme-contrast:#141413;
+    --divider:#35352f;       /* DERIVED */
+    --card-bg:#1f1f1d;       /* DERIVED */
+    --code-bg:#262623;       /* DERIVED */
+    --footer-bg:#f7f7f5;
+    --footer-text:#141413;
+    --footer-link:#141413;
     --shadow:0 2px 5px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
     --shadow-hi:0 5px 11px rgba(0,0,0,.5), 0 4px 15px rgba(0,0,0,.4);
     --mark-chip:#ffffff;
@@ -75,17 +71,18 @@
 }
 :root[data-theme="dark"]{
   color-scheme: dark;
-  --bg:#1c1c1d;
-  --text:#e8e8e8;
-  --muted:#a0a0a0;
-  --theme:#5fb0e8;
-  --theme-contrast:#10243a;
-  --divider:#424246;
-  --card-bg:#212529;
-  --code-bg:#2c3237;
-  --footer-bg:#e8e8e8;
-  --footer-text:#1c1c1d;
-  --footer-link:#000000;
+  --bg:#141413;
+  --surface:#1f1f1d;
+  --text:#f7f7f5;
+  --muted:#9a9a90;
+  --theme:#7fb3c7;
+  --theme-contrast:#141413;
+  --divider:#35352f;
+  --card-bg:#1f1f1d;
+  --code-bg:#262623;
+  --footer-bg:#f7f7f5;
+  --footer-text:#141413;
+  --footer-link:#141413;
   --shadow:0 2px 5px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
   --shadow-hi:0 5px 11px rgba(0,0,0,.5), 0 4px 15px rgba(0,0,0,.4);
   --mark-chip:#ffffff;
@@ -105,7 +102,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 img{display:block;max-width:100%;height:auto}
-h1,h2,h3,h4,h5,h6{margin:0 0 8px;color:var(--text);font-weight:300;line-height:1.2}
+h1,h2,h3,h4,h5,h6{margin:0 0 8px;color:var(--text);font-weight:700;line-height:1.2}
 h1{font-size:40px}
 h2{font-size:32px}
 h3{font-size:24px}
@@ -135,7 +132,7 @@ hr{border:0;border-top:1px solid var(--divider);margin:32px 0}
 }
 .navbar .container{display:flex;align-items:center;justify-content:space-between;
   flex-wrap:wrap;gap:4px 24px}
-.navbar-brand{font-size:20px;font-weight:100;color:var(--text);line-height:1.4;white-space:nowrap}
+.navbar-brand{font-size:20px;font-weight:400;color:var(--text);line-height:1.4;white-space:nowrap}
 .navbar-brand:hover{text-decoration:none;color:var(--text)}
 .navbar-brand .bold{font-weight:700}
 .nav-list{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;list-style:none;margin:0;padding:0}
@@ -151,7 +148,8 @@ hr{border:0;border-top:1px solid var(--divider);margin:32px 0}
 /* ------------------------------------------------------------------ post */
 main{padding:40px 0 56px}
 .post-header{margin-bottom:28px}
-.post-title{font-size:40px;line-height:1.2;margin-bottom:8px}
+.post-title{font-size:40px;line-height:1.15;margin-bottom:8px;font-weight:700;
+  letter-spacing:-.015em}
 .post-title .bold{font-weight:700}
 .post-description{color:var(--muted);font-size:16px;margin:0}
 @media (max-width:600px){.post-title{font-size:32px}}
@@ -176,13 +174,14 @@ main{padding:40px 0 56px}
   margin-bottom:24px;
 }
 .card:last-child{margin-bottom:0}
-.card-title{font-size:28px;font-weight:400;margin:0 0 4px;line-height:1.25}
+.card-title{font-size:26px;font-weight:700;margin:0 0 4px;line-height:1.25;
+  letter-spacing:-.01em}
 .card-title a{color:var(--text)}
 .card-title a:hover{color:var(--theme)}
 .card-sub{color:var(--muted);font-size:15px;margin:0 0 14px}
 .card p{font-size:16px}
 .card ul{font-size:16px}
-@media (max-width:600px){.card{padding:16px}.card-title{font-size:23px}}
+@media (max-width:600px){.card{padding:16px}.card-title{font-size:22px}}
 
 /* date chip — al-folio's .badge, in the theme colour */
 .badge{
@@ -258,6 +257,16 @@ figure{margin:0}
 @media (max-width:560px){.photo-row{grid-template-columns:1fr}}
 figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
 
+/* ---------------------------------------------------------------- cv / pdf */
+.pdf-bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:0 0 18px}
+.pdf-bar a{font-size:15px;font-weight:500}
+.pdfbox{border:1px solid var(--divider);border-radius:4px;overflow:hidden;
+  background-color:var(--surface);box-shadow:var(--shadow);
+  aspect-ratio:85/110;min-height:520px;max-height:none}
+.pdfbox object,.pdfbox iframe{width:100%;height:100%;border:0;display:block}
+.pdf-fallback{padding:28px 22px;margin:0;font-size:16px;color:var(--muted)}
+@media (max-width:600px){.pdfbox{aspect-ratio:auto;height:72vh;min-height:420px}}
+
 /* --------------------------------------------------------------------- cv */
 .cv-table{width:100%;border-collapse:collapse;font-size:16px}
 .cv-table td{padding:6px 0;vertical-align:top}
@@ -270,7 +279,7 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
 }
 .cv-item{margin-bottom:20px}
 .cv-item:last-child{margin-bottom:0}
-.cv-item h4{margin:0 0 2px;font-size:19px;font-weight:400}
+.cv-item h4{margin:0 0 2px;font-size:19px;font-weight:700}
 .cv-item .where{color:var(--muted);font-size:15px;margin:0 0 6px}
 .cv-item ul{margin:6px 0 0}
 .pdf-link{font-size:15px}
@@ -284,7 +293,10 @@ footer .affil{display:inline-flex;align-items:center;gap:8px;color:var(--footer-
 footer .affil img{width:22px;height:22px;object-fit:contain}
 footer .affil:hover{text-decoration:none;opacity:.8}
 footer .ribbon a{margin-left:0}
-footer .ribbon{display:flex;flex-wrap:wrap;gap:4px 12px}
+footer .ribbon{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:flex-end}
+footer .ribbon a{white-space:nowrap}
+@media (max-width:620px){footer .container{justify-content:flex-start}
+  footer .ribbon{justify-content:flex-start;gap:4px 14px}}
 
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
