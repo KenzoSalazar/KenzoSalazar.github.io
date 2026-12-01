@@ -129,6 +129,22 @@ main{padding:40px 0 56px;flex:1 0 auto}
   .profile{flex:0 0 100%;max-width:300px;order:-1}
 }
 
+/* --------------------------------------------- About: Current work card grid */
+.section-head{font-size:22px;font-weight:700;margin:44px 0 16px;letter-spacing:-.01em}
+.worklinks{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.worklink{display:flex;flex-direction:column;gap:5px;
+  background-color:var(--card-bg);border:1px solid var(--divider);border-radius:4px;
+  padding:18px 20px;box-shadow:var(--shadow);color:var(--text);
+  transition:box-shadow .15s ease, border-color .15s ease}
+.worklink:hover,.worklink:focus-visible{text-decoration:none;box-shadow:var(--shadow-hi);
+  border-color:var(--theme)}
+.wl-name{font-size:19px;font-weight:700;line-height:1.25}
+.wl-sub{font-size:14px;color:var(--muted);line-height:1.45;flex:1 0 auto}
+.wl-go{font-size:13px;font-weight:500;color:var(--theme);margin-top:8px}
+.worklink:hover .wl-go{text-decoration:underline}
+@media (max-width:600px){.section-head{margin-top:34px;font-size:20px}
+  .worklinks{grid-template-columns:1fr;gap:12px}}
+
 /* ------------------------------------------------------------------ card */
 .card{
   background-color:var(--card-bg);
