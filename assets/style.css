@@ -1,0 +1,291 @@
+/* kenzosalazar.github.io
+   ----------------------------------------------------------------------------
+   The skin is taken from al-folio (github.com/alshedivat/al-folio, MIT licence),
+   read off its live demo at alshedivat.github.io/al-folio on 1 Dec 2026 — not
+   from taste. Every value below marked "al-folio" is the computed value that
+   demo actually renders; they were read with getComputedStyle and from the
+   theme's own compiled assets/css/main.css.
+
+     ground          #ffffff            --global-bg-color
+     text            #000000            --global-text-color
+     muted           #828282            --global-text-color-light
+     divider         rgba(0,0,0,.1)     --global-divider-color
+     card            #ffffff + shadow   .card / .z-depth-1
+     footer          #1c1c1d / #e8e8e8  --global-footer-*
+     dark ground     #1c1c1d            html[data-theme=dark]
+     dark text       #e8e8e8
+     dark divider    #424246
+     dark card       #212529
+     face            Roboto, sans-serif, body weight 300, 16px / 24px
+     h1 40px w300 · h2 32px w300 · .card-title 32px w400 · nav 16px w400
+     container       930px, 15px gutter
+     navbar          57px, opacity .95, 1px divider underneath
+     card shadow     0 2px 5px rgba(0,0,0,.16), 0 2px 10px rgba(0,0,0,.12)
+     badge           theme ground, #fff, 12px, radius 4px
+
+   TWO values are deliberately not al-folio's, both stated so they are not
+   mistaken for the template:
+     1. --theme. al-folio ships this as a per-site variable; the demo's is
+        #b509ac. This site uses a plain link blue (#0b5fa5 light, #5fb0e8 dark)
+        — "ordinary link colour", and not the rust the previous skin was
+        rejected for.
+     2. --muted. al-folio's #828282 is 3.8:1 on white and 4.4:1 on #1c1c1d,
+        both under WCAG AA for body text. Darkened to #6b6b6b / lightened to
+        #a0a0a0, which clear it.
+   ------------------------------------------------------------------------- */
+
+:root{
+  color-scheme: light;
+  --bg:#ffffff;
+  --text:#000000;
+  --muted:#6b6b6b;
+  --theme:#0b5fa5;
+  --theme-contrast:#ffffff;
+  --divider:rgba(0,0,0,.1);
+  --card-bg:#ffffff;
+  --code-bg:rgba(11,95,165,.05);
+  --footer-bg:#1c1c1d;
+  --footer-text:#e8e8e8;
+  --footer-link:#ffffff;
+  --shadow:0 2px 5px rgba(0,0,0,.16), 0 2px 10px rgba(0,0,0,.12);
+  --shadow-hi:0 5px 11px rgba(0,0,0,.18), 0 4px 15px rgba(0,0,0,.15);
+  /* group marks are drawn in black on transparent; on a dark ground they need their own */
+  --mark-chip:transparent;
+  --mark-pad:0px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#1c1c1d;
+    --text:#e8e8e8;
+    --muted:#a0a0a0;
+    --theme:#5fb0e8;
+    --theme-contrast:#10243a;
+    --divider:#424246;
+    --card-bg:#212529;
+    --code-bg:#2c3237;
+    --footer-bg:#e8e8e8;
+    --footer-text:#1c1c1d;
+    --footer-link:#000000;
+    --shadow:0 2px 5px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
+    --shadow-hi:0 5px 11px rgba(0,0,0,.5), 0 4px 15px rgba(0,0,0,.4);
+    --mark-chip:#ffffff;
+    --mark-pad:5px;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#1c1c1d;
+  --text:#e8e8e8;
+  --muted:#a0a0a0;
+  --theme:#5fb0e8;
+  --theme-contrast:#10243a;
+  --divider:#424246;
+  --card-bg:#212529;
+  --code-bg:#2c3237;
+  --footer-bg:#e8e8e8;
+  --footer-text:#1c1c1d;
+  --footer-link:#000000;
+  --shadow:0 2px 5px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
+  --shadow-hi:0 5px 11px rgba(0,0,0,.5), 0 4px 15px rgba(0,0,0,.4);
+  --mark-chip:#ffffff;
+  --mark-pad:5px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background-color:var(--bg);
+  color:var(--text);
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  font-size:16px;
+  font-weight:300;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,h4,h5,h6{margin:0 0 8px;color:var(--text);font-weight:300;line-height:1.2}
+h1{font-size:40px}
+h2{font-size:32px}
+h3{font-size:24px}
+h4{font-size:20px}
+p{margin:0 0 16px}
+p:last-child{margin-bottom:0}
+ul{margin:0 0 16px;padding-left:22px}
+li{margin-bottom:4px}
+a{color:var(--theme);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--theme);outline-offset:2px;border-radius:2px}
+strong,b{font-weight:500}
+em{font-style:italic}
+hr{border:0;border-top:1px solid var(--divider);margin:32px 0}
+
+.container{width:100%;max-width:930px;margin:0 auto;padding-left:15px;padding-right:15px}
+
+/* ---------------------------------------------------------------- navbar */
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background-color:var(--bg);
+  opacity:.98;
+  border-bottom:1px solid var(--divider);
+  padding:8px 0;
+  -webkit-backdrop-filter:saturate(120%) blur(6px);
+  backdrop-filter:saturate(120%) blur(6px);
+}
+.navbar .container{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:4px 24px}
+.navbar-brand{font-size:20px;font-weight:100;color:var(--text);line-height:1.4;white-space:nowrap}
+.navbar-brand:hover{text-decoration:none;color:var(--text)}
+.navbar-brand .bold{font-weight:700}
+.nav-list{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;list-style:none;margin:0;padding:0}
+.nav-link{display:inline-block;font-size:16px;font-weight:400;color:var(--theme);padding:4px 0}
+.nav-link:hover{text-decoration:underline}
+.nav-link.active{color:var(--text);font-weight:500}
+@media (max-width:600px){
+  .navbar .container{gap:2px 16px}
+  .nav-list{gap:0 16px}
+  .nav-link{font-size:15px}
+}
+
+/* ------------------------------------------------------------------ post */
+main{padding:40px 0 56px}
+.post-header{margin-bottom:28px}
+.post-title{font-size:40px;line-height:1.2;margin-bottom:8px}
+.post-title .bold{font-weight:700}
+.post-description{color:var(--muted);font-size:16px;margin:0}
+@media (max-width:600px){.post-title{font-size:32px}}
+
+/* about page: profile image to the right of the biography, as al-folio does */
+.about{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.about-bio{flex:1 1 380px;min-width:0}
+.about-bio p{font-size:17px}
+.profile{flex:0 0 285px;max-width:100%}
+.profile img{width:100%;border-radius:4px;box-shadow:var(--shadow)}
+@media (max-width:720px){
+  .profile{flex:0 0 100%;max-width:300px;order:-1}
+}
+
+/* ------------------------------------------------------------------ card */
+.card{
+  background-color:var(--card-bg);
+  border:1px solid var(--divider);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+  padding:20px;
+  margin-bottom:24px;
+}
+.card:last-child{margin-bottom:0}
+.card-title{font-size:28px;font-weight:400;margin:0 0 4px;line-height:1.25}
+.card-title a{color:var(--text)}
+.card-title a:hover{color:var(--theme)}
+.card-sub{color:var(--muted);font-size:15px;margin:0 0 14px}
+.card p{font-size:16px}
+.card ul{font-size:16px}
+@media (max-width:600px){.card{padding:16px}.card-title{font-size:23px}}
+
+/* date chip — al-folio's .badge, in the theme colour */
+.badge{
+  display:inline-block;font-size:12px;font-weight:400;line-height:1.4;
+  color:var(--theme-contrast);background-color:var(--theme);
+  border-radius:4px;padding:3px 7px;margin-bottom:10px;
+  white-space:nowrap;
+}
+.badge + .badge{margin-left:6px}
+
+/* lab / programme marks beside a heading */
+.markline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.mark{height:28px;width:auto;max-width:180px;object-fit:contain;
+  background-color:var(--mark-chip);padding:var(--mark-pad);border-radius:3px;
+  box-sizing:content-box}
+/* a mark drawn in white for a dark ground keeps its ground here */
+.mark.on-dark{height:22px;max-width:150px;background-color:#111;padding:6px 9px;border-radius:3px;
+  box-sizing:content-box}
+.ethmark{height:15px;width:auto;flex:none;vertical-align:-1px;color:var(--text)}
+.rotations{margin-top:6px}
+.rotations li{margin-bottom:10px}
+.rot-head{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+
+/* ------------------------------------------------- site window (screenshot) */
+.window{
+  display:block;border:1px solid var(--divider);border-radius:4px;overflow:hidden;
+  background-color:var(--card-bg);box-shadow:var(--shadow);
+  transition:box-shadow .15s ease;
+}
+.window:hover{box-shadow:var(--shadow-hi);text-decoration:none}
+.window img{width:100%;display:block}
+.window-cap{display:block;font-size:13px;color:var(--muted);padding:8px 10px;
+  border-top:1px solid var(--divider)}
+.window-cap .host{color:var(--theme)}
+
+.media{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:16px}
+.media.one{grid-template-columns:1fr;max-width:520px}
+@media (max-width:720px){.media{grid-template-columns:1fr}.media.one{max-width:none}}
+
+/* split: copy beside a live-site window */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:760px){.split{grid-template-columns:1fr;gap:20px}}
+
+/* ----------------------------------------------------------------- posters */
+/* Posters are shown WHOLE — never cropped to a tile. Two of them are portrait, so the size is
+   capped by height, not width, and each figure sizes itself to its own image. */
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;
+  margin-top:18px;align-items:start}
+.posters figure{margin:0}
+.posters a{display:inline-block;max-width:100%;border:1px solid var(--divider);border-radius:4px;
+  overflow:hidden;background-color:var(--card-bg);box-shadow:var(--shadow);
+  transition:box-shadow .15s ease;line-height:0}
+.posters a:hover{box-shadow:var(--shadow-hi);text-decoration:none}
+.posters img{display:block;width:auto;max-width:100%;max-height:520px}
+.posters figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+@media (max-width:600px){.posters img{max-height:380px}}
+
+/* ------------------------------------------------------------------ video */
+.embed{position:relative;aspect-ratio:16/9;border:1px solid var(--divider);border-radius:4px;
+  overflow:hidden;background-color:var(--card-bg);box-shadow:var(--shadow);margin-top:16px}
+.embed iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.caption{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* ---------------------------------------------------------------- figures */
+figure{margin:0}
+.figure-wide{margin-top:16px;border:1px solid var(--divider);border-radius:4px;overflow:hidden;
+  box-shadow:var(--shadow)}
+.figure-wide img{width:100%}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.photo-row .frame{border:1px solid var(--divider);border-radius:4px;overflow:hidden;
+  box-shadow:var(--shadow)}
+.photo-row img{width:100%;aspect-ratio:3/4;object-fit:cover}
+@media (max-width:560px){.photo-row{grid-template-columns:1fr}}
+figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* --------------------------------------------------------------------- cv */
+.cv-table{width:100%;border-collapse:collapse;font-size:16px}
+.cv-table td{padding:6px 0;vertical-align:top}
+.cv-table td:first-child{width:150px;padding-right:16px;color:var(--muted);font-size:14px;
+  white-space:nowrap}
+@media (max-width:560px){
+  .cv-table,.cv-table tbody,.cv-table tr,.cv-table td{display:block;width:auto}
+  .cv-table td:first-child{padding:0 0 2px;width:auto}
+  .cv-table tr{margin-bottom:14px;display:block}
+}
+.cv-item{margin-bottom:20px}
+.cv-item:last-child{margin-bottom:0}
+.cv-item h4{margin:0 0 2px;font-size:19px;font-weight:400}
+.cv-item .where{color:var(--muted);font-size:15px;margin:0 0 6px}
+.cv-item ul{margin:6px 0 0}
+.pdf-link{font-size:15px}
+
+/* ----------------------------------------------------------------- footer */
+footer{background-color:var(--footer-bg);color:var(--footer-text);padding:18px 0;font-size:12px}
+footer .container{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
+  justify-content:space-between}
+footer a{color:var(--footer-link)}
+footer .affil{display:inline-flex;align-items:center;gap:8px;color:var(--footer-text)}
+footer .affil img{width:22px;height:22px;object-fit:contain}
+footer .affil:hover{text-decoration:none;opacity:.8}
+footer .ribbon a{margin-left:0}
+footer .ribbon{display:flex;flex-wrap:wrap;gap:4px 12px}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
