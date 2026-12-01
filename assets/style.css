@@ -17,12 +17,13 @@
    Contrast on #f7f7f5: --primary 6.5:1, --muted-foreground 5.3:1 — both clear
    WCAG AA, so BioCAD's values are used as they are.
 
-   DARK: biocad.me ships NO dark theme (its only `dark` rules belong to a toast
-   library). The dark set below is DERIVED from BioCAD's own two neutrals —
-   ground = its --foreground #141413, text = its --background #f7f7f5 — with
-   --primary lightened to #7fb3c7 (8.1:1 on that ground; #2b5f74 is 2.1:1 and
-   unreadable there). The derived values are marked. Nothing here is sampled
-   from a screenshot.
+   LIGHT ONLY, on Kenzo's instruction (1 Dec, ask 100): "Make the website not
+   changing based on dark mode. Always in light mode colors." There is no
+   prefers-color-scheme block and no [data-theme] block — one palette, the one
+   above. `color-scheme: light` on :root tells the browser not to auto-darken
+   form controls or scrollbars, and html/body both carry the ground colour so
+   nothing of the browser's own shows through on a short page.
+   biocad.me ships no dark theme either, so this also matches it exactly.
 
    TITLES: bold, on Kenzo's instruction (1 Dec, ask 98). al-folio renders
    headings at weight 300; BioCAD's own are 500. These are 700.
@@ -48,50 +49,14 @@
   --mark-chip:transparent;
   --mark-pad:0px;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme: dark;
-    --bg:#141413;            /* biocad --foreground, used as the ground */
-    --surface:#1f1f1d;       /* DERIVED */
-    --text:#f7f7f5;          /* biocad --background, used as the text */
-    --muted:#9a9a90;         /* DERIVED from biocad --muted-foreground, 6.5:1 here */
-    --theme:#7fb3c7;         /* DERIVED from biocad --primary, 8.1:1 here */
-    --theme-contrast:#141413;
-    --divider:#35352f;       /* DERIVED */
-    --card-bg:#1f1f1d;       /* DERIVED */
-    --code-bg:#262623;       /* DERIVED */
-    --footer-bg:#f7f7f5;
-    --footer-text:#141413;
-    --footer-link:#141413;
-    --shadow:0 2px 5px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
-    --shadow-hi:0 5px 11px rgba(0,0,0,.5), 0 4px 15px rgba(0,0,0,.4);
-    --mark-chip:#ffffff;
-    --mark-pad:5px;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme: dark;
-  --bg:#141413;
-  --surface:#1f1f1d;
-  --text:#f7f7f5;
-  --muted:#9a9a90;
-  --theme:#7fb3c7;
-  --theme-contrast:#141413;
-  --divider:#35352f;
-  --card-bg:#1f1f1d;
-  --code-bg:#262623;
-  --footer-bg:#f7f7f5;
-  --footer-text:#141413;
-  --footer-link:#141413;
-  --shadow:0 2px 5px rgba(0,0,0,.45), 0 2px 10px rgba(0,0,0,.35);
-  --shadow-hi:0 5px 11px rgba(0,0,0,.5), 0 4px 15px rgba(0,0,0,.4);
-  --mark-chip:#ffffff;
-  --mark-pad:5px;
-}
-
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;background-color:var(--bg);color-scheme:light}
+/* ask 101: the footer sits at the bottom of the viewport on a short page */
 body{
+  min-height:100vh;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
   margin:0;
   background-color:var(--bg);
   color:var(--text);
@@ -122,7 +87,7 @@ hr{border:0;border-top:1px solid var(--divider);margin:32px 0}
 
 /* ---------------------------------------------------------------- navbar */
 .navbar{
-  position:sticky;top:0;z-index:100;
+  position:sticky;top:0;z-index:100;flex:none;
   background-color:var(--bg);
   opacity:.98;
   border-bottom:1px solid var(--divider);
@@ -146,7 +111,7 @@ hr{border:0;border-top:1px solid var(--divider);margin:32px 0}
 }
 
 /* ------------------------------------------------------------------ post */
-main{padding:40px 0 56px}
+main{padding:40px 0 56px;flex:1 0 auto}
 .post-header{margin-bottom:28px}
 .post-title{font-size:40px;line-height:1.15;margin-bottom:8px;font-weight:700;
   letter-spacing:-.015em}
@@ -285,7 +250,8 @@ figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
 .pdf-link{font-size:15px}
 
 /* ----------------------------------------------------------------- footer */
-footer{background-color:var(--footer-bg);color:var(--footer-text);padding:18px 0;font-size:12px}
+footer{background-color:var(--footer-bg);color:var(--footer-text);padding:18px 0;font-size:12px;
+  flex:none;margin-top:auto}
 footer .container{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;
   justify-content:space-between}
 footer a{color:var(--footer-link)}
